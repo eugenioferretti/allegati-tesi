@@ -13,12 +13,12 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--fondo);color:var(--ink);font:400 1.08rem/1.45 var(--serif);-webkit-font-smoothing:antialiased}
-/* barra del sito, come nelle altre pagine */
+
 header.testa{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4vw;font:400 12px var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
 header.testa a{color:inherit;text-decoration:none} header.testa nav{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:flex-end}
 header.testa nav .lett{display:flex;gap:.7rem;padding-left:1.4rem;border-left:1px solid var(--riga)}
 header.testa a[aria-current]{border-bottom:1px solid var(--acc)}
-/* apertura su 12 colonne: il titolo in basso a sinistra, la forma grande da colonna 4 a 12 (sovrapposizione voluta) */
+
 .apertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6rem;max-width:1680px;margin:0 auto;padding:0 4vw}
 .testo{grid-column:1/6;grid-row:1;align-self:end;position:relative;z-index:2;padding-bottom:9vh}
 .kick{margin:0 0 1.1rem;font:400 .85rem var(--tit);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
@@ -29,7 +29,7 @@ h1{margin:0;font:600 clamp(2.6rem,7vw,7.6rem)/.88 var(--tit);letter-spacing:-.01
 #gran{width:100%;height:100%;display:block;transition:opacity .6s ease}
 #gran.via{opacity:0}
 #gran{cursor:pointer}
-/* richiesta di accesso alla cartella riservata */
+
 dialog#accesso{border:0;padding:2rem 2.2rem 1.8rem;max-width:min(30rem,calc(100vw - 2rem));background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.18);font:400 1.05rem/1.45 var(--serif)}
 dialog#accesso::backdrop{background:rgba(35,35,35,.35)}
 dialog#accesso .kick{margin:0 0 .5rem}
@@ -38,7 +38,7 @@ dialog#accesso p{margin:0 0 1rem}
 dialog#accesso .vai{display:inline-block;font:600 15px var(--tit);letter-spacing:.04em;color:var(--acc);text-decoration:none;border-bottom:1.5px solid var(--acc);padding-bottom:.15rem}
 dialog#accesso .nota{font:italic 14px/1.45 var(--sans);color:var(--grigio);margin:1rem 0 0}
 dialog#accesso .chiudi{all:unset;cursor:pointer;position:absolute;top:.6rem;right:.9rem;font:600 1.5rem var(--tit);color:var(--ink)}
-/* tavola: griglia di 12 colonne rotta di proposito, ogni forma con le sue proporzioni */
+
 .atlante{max-width:1680px;margin:0 auto;padding:8vh 4vw 8vh}
 .tavola{column-count:4;column-gap:2.4rem}
 .t{all:unset;display:block;cursor:pointer;break-inside:avoid;margin:0 0 3.2rem;width:100%}
@@ -49,7 +49,7 @@ dialog#accesso .chiudi{all:unset;cursor:pointer;position:absolute;top:.6rem;righ
 .t i{display:block;border-top:1px solid transparent;margin-top:.5rem;transition:border-color .3s}
 .t:hover i,.t.on i{border-top-color:var(--acc)}
 .t:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-/* sotto la tavola, il testo dell'allegato con i file e l'accesso alla cartella riservata (lo mette costruisci.py) */
+
 .allegato{max-width:1680px;margin:0 auto;padding:9vh 4vw 7vh;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem 7vw;align-items:start}
 .allegato .kick{margin:0 0 1.2rem}
 .allegato p{max-width:40rem;margin:.6rem 0}
@@ -76,7 +76,7 @@ footer p{max-width:44rem;margin:0 0 .35rem}
  .testo{grid-column:1;grid-row:1;padding:2.2rem 0 0}.grande{grid-column:1;grid-row:2;height:auto;min-height:0;aspect-ratio:1;margin:0 -4vw}
  .atlante{padding-top:6vh}}
 @media (max-width:600px){.tavola{column-count:2;column-gap:1rem}.t{margin-bottom:1.6rem}.t:nth-child(n){margin-top:0}}
-/* 1/12/2026, telefono: la testatina resta in alto su due righe sottili; le voci stanno su una riga che si sfoglia di lato */
+
 @media (max-width:900px){header.testa{position:sticky!important;top:0;gap:0!important;padding:.4rem 4vw .1rem!important}
  header.testa nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;gap:0 1.3rem!important}header.testa nav::-webkit-scrollbar{display:none}
  header.testa nav>a,header.testa nav .lett{flex:none}header.testa nav .lett{padding-left:1.1rem!important;border-left:1px solid #D3CDBF!important}}
