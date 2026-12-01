@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La matrice degli elementi della Struttura tipo · Allegati alla tesi di Eugenio Ferretti</title>
+<style>
+@font-face{font-family:"EB Garamond";src:url(../font/ebgaramond.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:Oswald;src:url(../font/oswald-regular.woff) format("woff");font-weight:300 500;font-display:swap}
+@font-face{font-family:Oswald;src:url(../font/oswald-semibold.woff) format("woff");font-weight:600 700;font-display:swap}
+@font-face{font-family:Lato;src:url(../font/lato-italic.woff) format("woff");font-style:italic;font-display:swap}
+:root{--fondo:#F3F1EA;--ink:#232323;--ink2:#3D3C37;--grigio:#5F5E57;--riga:#D3CDBF;--acc:#0A4A43;--ocra:#AD8C5D;
+ --serif:"EB Garamond",Garamond,Georgia,serif;--tit:Oswald,"Arial Narrow",sans-serif;--sans:Lato,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--fondo);color:var(--ink);font:400 1.08rem/1.45 var(--serif);-webkit-font-smoothing:antialiased}
+header.testa{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4vw;font:400 12px var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+header.testa a{color:inherit;text-decoration:none} header.testa nav{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:flex-end}
+header.testa nav .lett{display:flex;gap:.7rem;padding-left:1.4rem;border-left:1px solid var(--riga)}
+header.testa a[aria-current]{border-bottom:1px solid var(--acc)}
+/* apertura: il titolo a sinistra in basso, la matrice a destra; sotto ogni gruppo di colonne il nome del suo quadro */
+.apertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6rem;max-width:1680px;margin:0 auto;padding:0 4vw;min-height:calc(100vh - 3.4rem);min-height:calc(100svh - 3.4rem);align-items:center}
+.testo{grid-column:1/5;align-self:end;padding-bottom:9vh}
+.kick{margin:0 0 1.1rem;font:400 .85rem var(--tit);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.kick a{color:inherit;text-decoration:none;border-bottom:1px solid var(--riga)}
+h1{margin:0;font:600 clamp(2.2rem,4.4vw,5rem)/.92 var(--tit);letter-spacing:-.012em;color:var(--acc)}
+.sub{margin:2rem 0 0;font:400 clamp(1.1rem,1.5vw,1.4rem)/1.4 var(--serif);color:var(--ink2);max-width:22rem}
+.trama{grid-column:5/13;position:relative}
+canvas{display:block;width:100%}
+#gran{cursor:pointer}
+.nomi{position:relative;height:3.2rem;margin-top:.9rem}
+.nomi span{position:absolute;top:0;font:italic 13px/1.3 var(--sans);color:var(--grigio);border-top:1px solid var(--riga);padding-top:.45rem}
+dialog#accesso{border:0;padding:2rem 2.2rem 1.8rem;max-width:min(30rem,calc(100vw - 2rem));background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.18);font:400 1.05rem/1.45 var(--serif)}
+dialog#accesso::backdrop{background:rgba(35,35,35,.35)}
+dialog#accesso h2{margin:0 0 .9rem;font:600 1.6rem/1.1 var(--tit);color:var(--acc)}
+dialog#accesso p{margin:0 0 1rem}
+dialog#accesso .vai{display:inline-block;font:600 15px var(--tit);letter-spacing:.04em;color:var(--acc);text-decoration:none;border-bottom:1.5px solid var(--acc);padding-bottom:.15rem}
+dialog#accesso .nota{font:italic 14px/1.45 var(--sans);color:var(--grigio);margin:1rem 0 0}
+dialog#accesso .chiudi{all:unset;cursor:pointer;position:absolute;top:.6rem;right:.9rem;font:600 1.5rem var(--tit)}
+/* sotto, il testo dell'allegato, i file e l'accesso alla cartella riservata (lo mette costruisci.py) */
+.allegato{max-width:1680px;margin:0 auto;padding:9vh 4vw 7vh;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem 7vw;align-items:start}
+.allegato .kick{margin:0 0 1.2rem}
+.allegato p{max-width:40rem;margin:.6rem 0}
+.allegato .attacco{font-size:1.3rem;line-height:1.45;color:var(--ink2);max-width:36rem;margin:0 0 1rem}
+.allegato h2{font:600 1.35rem/1.2 var(--tit);margin:0 0 .6rem;color:var(--ink)}
+.allegato .accesso{border-top:1.5px solid var(--ink);padding-top:1.1rem}
+.allegato .elenco-file{border-top:1px solid var(--riga);margin:1rem 0}
+.allegato thead{display:none}.allegato table,.allegato tbody,.allegato tr{display:block}
+.allegato tr{padding:.6rem 0;border-bottom:1px solid #e2ddd1}
+.allegato td{display:inline;font:italic 13px/1.4 var(--sans);color:var(--grigio)}
+.allegato td:first-child{display:block;font:400 1.02rem/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.allegato td:nth-child(2):after{content:" · "}
+.allegato .bottoni{margin:1.5rem 0}
+.allegato .bottone{font:600 15px var(--tit);letter-spacing:.04em;color:var(--acc);text-decoration:none;border-bottom:1.5px solid var(--acc);padding-bottom:.15rem}
+.allegato .muto{color:var(--grigio)}
+footer{max-width:1680px;margin:0 auto;padding:1.6rem 4vw 3rem;font:italic 400 .8rem/1.55 var(--sans);color:var(--grigio);border-top:1px solid var(--riga)}
+footer p{max-width:46rem;margin:0}
+@media (max-width:900px){header.testa{position:static;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.9rem 4vw}header.testa a{display:inline-block;padding:.5rem 0}
+ header.testa nav{justify-content:flex-start;gap:0 1.2rem}header.testa nav .lett{gap:0;padding-left:0;border-left:0}header.testa nav .lett a{padding:.5rem .55rem}header.testa nav .lett a:first-child{padding-left:0}
+ .apertura{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:6vh}.testo{grid-column:1;padding:2.2rem 0 2.4rem}.trama{grid-column:1}
+ .nomi{height:auto;display:flex;flex-wrap:wrap;gap:.2rem 1rem}.nomi span{position:static;border:0;padding:0;width:auto!important}
+ .allegato{grid-template-columns:minmax(0,1fr);padding-top:6vh}}
+/* 1/12/2026, telefono: la testatina resta in alto su due righe sottili; le voci stanno su una riga che si sfoglia di lato */
+@media (max-width:900px){header.testa{position:sticky!important;top:0;gap:0!important;padding:.4rem 4vw .1rem!important}
+ header.testa nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;gap:0 1.3rem!important}header.testa nav::-webkit-scrollbar{display:none}
+ header.testa nav>a,header.testa nav .lett{flex:none}header.testa nav .lett{padding-left:1.1rem!important;border-left:1px solid #D3CDBF!important}}
+</style><style>.kick a{position:relative;z-index:3;display:inline-block;padding:.3rem 0}@media (max-width:600px){h1{line-height:1}}</style><style>@media (pointer:coarse){header.testa nav .lett a{min-width:30px;text-align:center}body>footer a{display:inline-block;padding:.45rem 0}}body>footer a{color:inherit;text-decoration:underline}</style></head><body>
+<header class="testa"><a href="../index.html">Allegati alla tesi</a><nav aria-label="Sito"><a href="../mappa/index.html">La mappa</a><a href="../index.html#comuni">I comuni</a><a href="../allegati.html">Allegati</a><span class="lett"><a href="../a/index.html">A</a><a href="../b/index.html">B</a><a href="../c/index.html">C</a><a href="../d/index.html" aria-current="page">D</a><a href="../e/index.html">E</a><a href="../f/index.html">F</a><a href="../g/index.html">G</a></span><a href="../citare.html">Come citare</a></nav></header>
+<section class="apertura">
+ <div class="testo">
+  <p class="kick"><a href="#allegato">Allegato D</a></p>
+  <h1>La matrice degli elementi della Struttura tipo</h1>
+  <p class="sub">Quarantuno elementi, sedici Piani, undici voci.</p>
+ </div>
+ <div class="trama"><canvas id="gran" aria-hidden="true"></canvas><div class="nomi" id="nomi" aria-hidden="true"></div></div>
+</section>
+<section class="allegato" id="allegato"><div><p class="kick">Allegato D, capitolo 3</p><p class="attacco">La matrice che il paragrafo 3.3 chiama Tabella 3.3.1: quarantuno elementi della Struttura tipo, per ciascuno i Piani che lo hanno e le voci delle interviste che lo nominano.</p><div class="nota-all"><p>L’allegato non è pubblicato qui: sta nella cartella riservata, aperta alla commissione e ai revisori della tesi.</p></div></div><aside class="accesso"><h2 id="file">File dell’allegato</h2><div class="elenco-file"><table><thead><tr><th>Nome</th><th>Tipo</th><th>Dimensione</th></tr></thead><tbody><tr><td>Allegato_D_La_matrice_degli_elementi_della_Struttura_tipo.pdf</td><td>PDF</td><td class="num">320,9 kB</td></tr></tbody></table></div><div class="bottoni"><a class="bottone" href="https://drive.google.com/drive/folders/1uWi05eMGrV7PzldRYMk6UN4JR9aLibCD">Apri la cartella (accesso riservato)</a></div><p class="muto">La cartella è ad accesso riservato: chi non ce l’ha ancora, aprendo il collegamento, può farne richiesta dalla pagina del Drive; la concede l’autore.</p></aside></section>
+<footer><p>Anteprima. Ogni colonna è un elemento della Struttura tipo; ogni riga è un Piano, in alto, o una voce delle interviste, in basso. Il punto dice che l’elemento c’è; per le voci, più è scuro, più la voce lo ha messo in luce. I nomi stanno nella cartella riservata dell’allegato.</p><p style="margin-top:.9rem">Eugenio Ferretti, <i>Dai Piani del Verde ai Piani delle Nature Urbane. Strumenti per la gestione ecologica dei paesaggi urbani nell&#x27;esperienza italiana e portoghese</i>. Tesi di dottorato, Dottorato in Urban Future Studies, ciclo XXXIX, Università degli Studi di Firenze. Tutor: Anna Lambertini.</p><p>Allegati, versione 1.0, novembre 2026. Testi, tabelle e figure dell'autore: licenza CC BY 4.0, salvo dove indicato. <a href="../citare.html">Come citare, licenze e versioni</a>.</p></footer>
+<dialog id="accesso" aria-labelledby="acc-t"><button class="chiudi" type="button" aria-label="Chiudi">×</button>
+ <p class="kick">Allegato D</p><h2 id="acc-t">La matrice degli elementi</h2>
+ <p>L’allegato non è pubblicato qui: sta nella cartella riservata, aperta alla commissione e ai revisori della tesi.</p>
+ <a class="vai" href="https://drive.google.com/drive/folders/1uWi05eMGrV7PzldRYMk6UN4JR9aLibCD" target="_blank" rel="noopener">Apri la cartella (accesso riservato)</a>
+ <p class="nota">La cartella è ad accesso riservato: chi non ce l’ha ancora, aprendo il collegamento, può farne richiesta dalla pagina del Drive; la concede l’autore.</p>
+</dialog>
+<script>
+const M={"q":[{"n":"Quadro conoscitivo","e":[[0,0,1,0,0,0,0,1,1,0,1,1,0,0,1,0,0,1,0,2,0,0,0,1,0,3,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,3,0,1,3,0,0,1,1,0,1,1],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,3,1,1,1,0],[0,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,0,0,0,1,0,1,0],[0,0,0,0,1,0,1,0,1,1,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,3,2,0,0,0,1,0],[0,0,1,0,0,0,0,1,0,1,0,0,1,1,0,0,0,3,1,0,0,0,0,0,3,1,0],[0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,3,0,0,1,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,0,0,0,1,0,0,1,0,1,1],[0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,1,0,1,1,1,1,1,1,1,0,1,0],[1,0,1,1,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,3,1,1,0,0,0,1,0],[1,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,3,0,0,0,0,0,0,0,0,3,0],[1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,1,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,3,3,0,0,3,0,0,3,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},{"n":"Quadro strategico","e":[[0,0,1,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,3,0,1,0,0,1,0],[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0],[0,0,1,0,0,0,0,0,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,1,3,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,3,0,0,0,0,3,0,0,1,3,0],[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,2,0,0,0,1,0],[0,1,0,0,1,1,0,0,1,1,1,1,0,0,1,0,1,1,1,0,0,3,1,0,0,0,1],[1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,1,1,1,1,0,1,1],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,3,0,0,0]]},{"n":"Quadro normativo","e":[[0,0,1,1,0,1,0,1,0,0,1,0,0,1,1,0,3,1,3,3,3,3,3,1,3,1,1],[0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,3,0,1,1,3,1,1,0,3,0],[1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0]]},{"n":"Quadro attuativo","e":[[1,0,0,0,1,1,0,1,1,0,0,1,1,0,0,0,3,1,0,1,0,1,1,3,0,0,0],[0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,1,1,3,0,1,0,3,0,1,1,1],[1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,3,0,1,0,0,2,0,0],[0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,3,3,0,1,3,1,0,3,3,0],[0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,1,0,0,0,0,0,0,1,0,1,1,0,0,1,2,1,1,3,0,0,3,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,3,3,0,0,0,0,0,0,3,0]]},{"n":"Quadro partecipativo","e":[[0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,3,1,1,3,1,3,0,1,1,0],[0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,1,1,1,0,0,0,0,0,0,0,3],[0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,3,3,3,1,3,1,0,3,0,0]]},{"n":"Quadro valutativo","e":[[1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,2,3,1,1,3,1,1,1,0,0,0]]}],"it":12,"pt":4,"vo":11};
+const $=s=>document.querySelector(s),DPR=Math.min(2,devicePixelRatio||1),riduci=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NR=M.it+M.pt+M.vo;
+const colore=(r,v)=>r<M.it?'#0A4A43':r<M.it+M.pt?'#AD8C5D':['','#C2BEB2','#7E7C73','#232323'][v];
+const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+/* disegna una parte della matrice: quadri = elenco di quadri, ognuno con le sue colonne (elementi).
+   Fra i quadri uno spazio; fra Piani e voci uno spazio e un filo. q = avanzamento 0-1 (le colonne arrivano da sinistra) */
+function geometria(cv,quadri){const W=cv.clientWidth,nc=quadri.reduce((s,q)=>s+q.e.length,0),ng=quadri.length-1;
+ const p=W/(nc+ng*1.1),gq=p*1.1,gv=p*1.2,H=p*NR+gv;return {W,H,p,gq,gv,nc}}
+function disegna(cv,quadri,G,q,sopra){const g=cv.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,G.W,G.H);
+ const r=Math.max(1,G.p*.34),yr=i=>G.p*(i+.5)+(i>=M.it+M.pt?G.gv:0);let x=0,k=0;
+ // filo fra Piani e voci
+ g.strokeStyle='#D3CDBF';g.lineWidth=1;g.beginPath();g.moveTo(0,G.p*(M.it+M.pt)+G.gv/2);g.lineTo(G.W*ease(q*1.6),G.p*(M.it+M.pt)+G.gv/2);g.stroke();
+ for(const qd of quadri){for(const el of qd.e){const a=ease((q*(G.nc+10)-k)/10),cx=x+G.p/2;k++;
+   if(a>0){const acc=sopra&&sopra.c===k-1;
+    for(let i=0;i<NR;i++){const v=el[i],ar=sopra&&sopra.r===i;
+     if(v){g.globalAlpha=a;g.fillStyle=colore(i,v);g.beginPath();g.arc(cx,yr(i),r*(.4+.6*a)*((acc||ar)?1.25:1),0,7);g.fill()}
+     else{g.globalAlpha=a*((acc||ar)?.9:.5);g.fillStyle=(acc||ar)?'#9EBAB5':'#D9D4C8';g.beginPath();g.arc(cx,yr(i),Math.max(.6,r*.22),0,7);g.fill()}}}
+   x+=G.p}x+=G.gq}
+ g.globalAlpha=1}
+function monta(cv,quadri,dur){const G=geometria(cv,quadri);cv.style.height=G.H+'px';cv.width=Math.round(G.W*DPR);cv.height=Math.round(G.H*DPR);cv._G=G;cv._q=quadri;
+ if(riduci||!dur){cv._fine=1;disegna(cv,quadri,G,1);return}
+ let t0=0;cv._fine=0;const f=ts=>{if(!t0)t0=ts;const q=Math.min(1,(ts-t0)/dur);disegna(cv,quadri,G,q);if(q<1)cv._raf=requestAnimationFrame(f);else cv._fine=1};cancelAnimationFrame(cv._raf);cv._raf=requestAnimationFrame(f)}
+/* la matrice: si tesse da sinistra quando entra nello schermo; sotto, i nomi dei quadri allineati ai loro gruppi */
+const GR=$('#gran'),NM=$('#nomi');let vista=false;
+function nomi(){const G=GR._G;let x=0;NM.innerHTML=M.q.map((q,i)=>{const w=G.p*q.e.length,ult=i===M.q.length-1&&w<90;   // l'ultimo gruppo, se stretto, ha il nome allineato a destra
+  const s=`<span style="${ult?'right:0;top:1.5rem;border-top:0;padding-top:0;text-align:right;min-width:'+w+'px':'left:'+x+'px;width:'+w+'px'}">${q.n.replace('Quadro ','')}</span>`;x+=w+G.gq;return s}).join('')}
+function tutta(dur){monta(GR,M.q,dur);nomi()}
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!vista){vista=true;tutta(3600)}},{threshold:.15}).observe(GR);
+// con il mouse: la riga e la colonna sotto il puntatore si accendono (non dicono nulla, aiutano a seguire la trama)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){let rf=0;
+ GR.addEventListener('mousemove',e=>{if(!GR._fine||rf)return;const b=GR.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;rf=requestAnimationFrame(()=>{rf=0;const G=GR._G;
+  let x=0,k=0,c=-1;for(const qd of M.q){for(let j=0;j<qd.e.length;j++){if(mx>=x&&mx<x+G.p)c=k;k++;x+=G.p}x+=G.gq}
+  const yy=my>G.p*(M.it+M.pt)?my-G.gv:my,r=Math.floor(yy/G.p);disegna(GR,M.q,G,1,{c,r})})});
+ GR.addEventListener('mouseleave',()=>{if(GR._fine)disegna(GR,M.q,GR._G,1)})}
+GR.onclick=chiedi;
+const ACC=$('#accesso');function chiedi(){ACC.showModal?ACC.showModal():ACC.setAttribute('open','')}
+$('#accesso .chiudi').onclick=()=>ACC.close();ACC.addEventListener('click',e=>{if(e.target===ACC)ACC.close()});
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista)tutta(0)},200)});
+</script>
+</body></html>
