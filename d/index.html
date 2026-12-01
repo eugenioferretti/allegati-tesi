@@ -15,7 +15,7 @@ header.testa{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);b
 header.testa a{color:inherit;text-decoration:none} header.testa nav{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:flex-end}
 header.testa nav .lett{display:flex;gap:.7rem;padding-left:1.4rem;border-left:1px solid var(--riga)}
 header.testa a[aria-current]{border-bottom:1px solid var(--acc)}
-/* apertura: il titolo a sinistra in basso, la matrice a destra; sotto ogni gruppo di colonne il nome del suo quadro */
+
 .apertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6rem;max-width:1680px;margin:0 auto;padding:0 4vw;min-height:calc(100vh - 3.4rem);min-height:calc(100svh - 3.4rem);align-items:center}
 .testo{grid-column:1/5;align-self:end;padding-bottom:9vh}
 .kick{margin:0 0 1.1rem;font:400 .85rem var(--tit);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
@@ -34,7 +34,7 @@ dialog#accesso p{margin:0 0 1rem}
 dialog#accesso .vai{display:inline-block;font:600 15px var(--tit);letter-spacing:.04em;color:var(--acc);text-decoration:none;border-bottom:1.5px solid var(--acc);padding-bottom:.15rem}
 dialog#accesso .nota{font:italic 14px/1.45 var(--sans);color:var(--grigio);margin:1rem 0 0}
 dialog#accesso .chiudi{all:unset;cursor:pointer;position:absolute;top:.6rem;right:.9rem;font:600 1.5rem var(--tit)}
-/* sotto, il testo dell'allegato, i file e l'accesso alla cartella riservata (lo mette costruisci.py) */
+
 .allegato{max-width:1680px;margin:0 auto;padding:9vh 4vw 7vh;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem 7vw;align-items:start}
 .allegato .kick{margin:0 0 1.2rem}
 .allegato p{max-width:40rem;margin:.6rem 0}
@@ -57,7 +57,7 @@ footer p{max-width:46rem;margin:0}
  .apertura{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:6vh}.testo{grid-column:1;padding:2.2rem 0 2.4rem}.trama{grid-column:1}
  .nomi{height:auto;display:flex;flex-wrap:wrap;gap:.2rem 1rem}.nomi span{position:static;border:0;padding:0;width:auto!important}
  .allegato{grid-template-columns:minmax(0,1fr);padding-top:6vh}}
-/* 1/12/2026, telefono: la testatina resta in alto su due righe sottili; le voci stanno su una riga che si sfoglia di lato */
+
 @media (max-width:900px){header.testa{position:sticky!important;top:0;gap:0!important;padding:.4rem 4vw .1rem!important}
  header.testa nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;gap:0 1.3rem!important}header.testa nav::-webkit-scrollbar{display:none}
  header.testa nav>a,header.testa nav .lett{flex:none}header.testa nav .lett{padding-left:1.1rem!important;border-left:1px solid #D3CDBF!important}}
