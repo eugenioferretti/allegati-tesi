@@ -39,7 +39,9 @@ h1,h2{font:700 var(--T)/.92 Oswald,"Arial Narrow",sans-serif;letter-spacing:-.01
 .facc{grid-column:3/13;margin:8vh 0 10vh;aspect-ratio:1800/1018;background:url(segni/facciate_colore.png) center/contain no-repeat;clip-path:inset(0 calc(100% - var(--cr,0) * 100%) 0 0)}
 .citta{grid-column:1/13;display:grid;grid-template-columns:repeat(8,1fr);gap:4vh 2vw}
 /* 1/12/2026 (Eugenio: «ci sono ancora mappe di comuni fatte solamente con il costruito»): le stesse mappe delle schede */
-.c .s{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1;border-bottom:1px solid var(--ink)} .c .s img{display:block;max-width:100%;max-height:100%;mix-blend-mode:multiply;transition:transform .5s ease} .c:hover .s img{transform:scale(1.04)} .c.pt .n{color:#7E5E2A}
+/* il fondo color carta sta dentro il riquadro: così la mappa (bianca, fusa con «multiply») ha il colore giusto anche mentre
+   il riquadro entra con l'animazione (Eugenio, dal telefono: «compaiono prima gli sfondi bianchi») */
+.c .s{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1;border-bottom:1px solid var(--ink);background-color:var(--carta);isolation:isolate} .c .s img{display:block;max-width:100%;max-height:100%;mix-blend-mode:multiply;transition:transform .5s ease} .c:hover .s img{transform:scale(1.04)} .c.pt .n{color:#7E5E2A}
 /* 1/12/2026: il nome del comune usava la stessa classe dei disegni delle nature e su computer restava invisibile */
 .c .n{display:block;position:static;inset:auto;opacity:1;transform:none;will-change:auto;font:italic 13px/1.3 Lato,sans-serif;color:var(--mute);margin-top:.5rem}
 /* 5 la frase e la piantina che cresce */
