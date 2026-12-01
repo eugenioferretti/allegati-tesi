@@ -15,9 +15,9 @@ header.testa{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);b
 header.testa a{color:inherit;text-decoration:none} header.testa nav{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:flex-end}
 header.testa nav .lett{display:flex;gap:.7rem;padding-left:1.4rem;border-left:1px solid var(--riga)}
 header.testa a[aria-current]{border-bottom:1px solid var(--acc)}
-/* le mappe delle schede hanno il fondo bianco della pagina stampata: «multiply» lo fa sparire sulla carta del sito */
+
 img{mix-blend-mode:multiply;display:block}
-/* apertura: il titolo a sinistra in basso, a destra una sagoma grande che cambia */
+
 .apertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6rem;max-width:1680px;margin:0 auto;padding:0 4vw;min-height:calc(100vh - 3.4rem);min-height:calc(100svh - 3.4rem);align-items:center}
 .testo{grid-column:1/6;align-self:end;padding-bottom:9vh;position:relative;z-index:2}
 .kick{margin:0 0 1.1rem;font:400 .85rem var(--tit);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
@@ -26,16 +26,16 @@ h1{margin:0;font:600 clamp(2.8rem,7vw,7.6rem)/.88 var(--tit);letter-spacing:-.01
 .sub{margin:2rem 0 0;font:400 clamp(1.1rem,1.5vw,1.4rem)/1.4 var(--serif);color:var(--ink2);max-width:23rem}
 .grande{grid-column:6/13;align-self:center}
 .pila{position:relative;aspect-ratio:1;max-height:72vh;margin:0 auto}
-/* le mappe non compaiono di colpo: si aprono dal centro verso fuori, come le forme dei censimenti */
+
 .pila .s{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;clip-path:circle(0% at 50% 50%);transition:opacity .5s ease,clip-path 0s .5s}
 .pila .s.on{opacity:1;clip-path:circle(75% at 50% 50%);transition:opacity .3s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1)}
 .dida{margin:1rem 0 0;text-align:center;font:italic 14px/1.4 var(--sans);color:var(--grigio);min-height:2.8em}
 .dida b{display:block;font:600 1.15rem/1.2 var(--tit);font-style:normal;color:var(--ink);letter-spacing:.01em}
-/* la tavola dei sedici comuni */
+
 .comuni{max-width:1680px;margin:0 auto;padding:8vh 4vw 8vh;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4.2rem 2.4rem;align-items:start}
 .c{display:block;text-decoration:none;color:inherit}
 .c b,.c i{opacity:0;transition:opacity .8s ease .9s}.c.via b,.c.via i{opacity:1}
-/* griglia regolare: mappe della stessa misura, nomi tutti alla stessa altezza */
+
 .c .m{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1;background-color:#F3F1EA;isolation:isolate}
 .c .m img{max-width:100%;max-height:100%;clip-path:circle(0% at 50% 50%);transition:transform .5s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1)}
 .c.via .m img{clip-path:circle(75% at 50% 50%)}
@@ -45,7 +45,7 @@ h1{margin:0;font:600 clamp(2.8rem,7vw,7.6rem)/.88 var(--tit);letter-spacing:-.01
 .c i{display:block;margin-top:.25rem;font:italic 13px/1.4 var(--sans);color:var(--grigio)}
 .c:hover b{border-top-color:var(--acc)}
 .c:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
-/* sotto, il testo dell'allegato, i file e l'accesso alla cartella riservata (lo mette costruisci.py) */
+
 .allegato{max-width:1680px;margin:0 auto;padding:9vh 4vw 7vh;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem 7vw;align-items:start}
 .allegato .kick{margin:0 0 1.2rem}
 .allegato p{max-width:40rem;margin:.6rem 0}
@@ -70,7 +70,7 @@ footer p{max-width:46rem;margin:0}
  .allegato{grid-template-columns:minmax(0,1fr);padding-top:6vh}}
 @media (max-width:600px){.comuni{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1.2rem;padding-top:5vh}}
 @media (prefers-reduced-motion:reduce){.c,.pila .s,.c .m img{transition:none}}
-/* 1/12/2026, telefono: la testatina resta in alto su due righe sottili; le voci stanno su una riga che si sfoglia di lato */
+
 @media (max-width:900px){header.testa{position:sticky!important;top:0;gap:0!important;padding:.4rem 4vw .1rem!important}
  header.testa nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;gap:0 1.3rem!important}header.testa nav::-webkit-scrollbar{display:none}
  header.testa nav>a,header.testa nav .lett{flex:none}header.testa nav .lett{padding-left:1.1rem!important;border-left:1px solid #D3CDBF!important}}
