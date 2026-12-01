@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>I Piani studiati · Allegati alla tesi di Eugenio Ferretti</title>
+<style>
+@font-face{font-family:"EB Garamond";src:url(../font/ebgaramond.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:Oswald;src:url(../font/oswald-regular.woff) format("woff");font-weight:300 500;font-display:swap}
+@font-face{font-family:Oswald;src:url(../font/oswald-semibold.woff) format("woff");font-weight:600 700;font-display:swap}
+@font-face{font-family:Lato;src:url(../font/lato-italic.woff) format("woff");font-style:italic;font-display:swap}
+:root{--fondo:#F3F1EA;--ink:#232323;--ink2:#3D3C37;--grigio:#5F5E57;--riga:#D3CDBF;--acc:#0A4A43;--ocra:#AD8C5D;--ocra2:#7E5E2A;
+ --serif:"EB Garamond",Garamond,Georgia,serif;--tit:Oswald,"Arial Narrow",sans-serif;--sans:Lato,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--fondo);color:var(--ink);font:400 1.08rem/1.45 var(--serif);-webkit-font-smoothing:antialiased}
+header.testa{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4vw;font:400 12px var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+header.testa a{color:inherit;text-decoration:none} header.testa nav{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:flex-end}
+header.testa nav .lett{display:flex;gap:.7rem;padding-left:1.4rem;border-left:1px solid var(--riga)}
+header.testa a[aria-current]{border-bottom:1px solid var(--acc)}
+/* le mappe delle schede hanno il fondo bianco della pagina stampata: «multiply» lo fa sparire sulla carta del sito */
+img{mix-blend-mode:multiply;display:block}
+/* apertura: il titolo a sinistra in basso, a destra una sagoma grande che cambia */
+.apertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6rem;max-width:1680px;margin:0 auto;padding:0 4vw;min-height:calc(100vh - 3.4rem);min-height:calc(100svh - 3.4rem);align-items:center}
+.testo{grid-column:1/6;align-self:end;padding-bottom:9vh;position:relative;z-index:2}
+.kick{margin:0 0 1.1rem;font:400 .85rem var(--tit);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.kick a{color:inherit;text-decoration:none;border-bottom:1px solid var(--riga)}
+h1{margin:0;font:600 clamp(2.8rem,7vw,7.6rem)/.88 var(--tit);letter-spacing:-.012em;color:var(--acc)}
+.sub{margin:2rem 0 0;font:400 clamp(1.1rem,1.5vw,1.4rem)/1.4 var(--serif);color:var(--ink2);max-width:23rem}
+.grande{grid-column:6/13;align-self:center}
+.pila{position:relative;aspect-ratio:1;max-height:72vh;margin:0 auto}
+/* le mappe non compaiono di colpo: si aprono dal centro verso fuori, come le forme dei censimenti */
+.pila .s{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;clip-path:circle(0% at 50% 50%);transition:opacity .5s ease,clip-path 0s .5s}
+.pila .s.on{opacity:1;clip-path:circle(75% at 50% 50%);transition:opacity .3s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1)}
+.dida{margin:1rem 0 0;text-align:center;font:italic 14px/1.4 var(--sans);color:var(--grigio);min-height:2.8em}
+.dida b{display:block;font:600 1.15rem/1.2 var(--tit);font-style:normal;color:var(--ink);letter-spacing:.01em}
+/* la tavola dei sedici comuni */
+.comuni{max-width:1680px;margin:0 auto;padding:8vh 4vw 8vh;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4.2rem 2.4rem;align-items:start}
+.c{display:block;text-decoration:none;color:inherit}
+.c b,.c i{opacity:0;transition:opacity .8s ease .9s}.c.via b,.c.via i{opacity:1}
+/* griglia regolare: mappe della stessa misura, nomi tutti alla stessa altezza */
+.c .m{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1}
+.c .m img{max-width:100%;max-height:100%;clip-path:circle(0% at 50% 50%);transition:transform .5s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1)}
+.c.via .m img{clip-path:circle(75% at 50% 50%)}
+.c:hover .m img{transform:scale(1.04)}
+.c b{display:block;margin-top:.9rem;padding-top:.6rem;border-top:1px solid var(--riga);font:600 1.15rem/1.2 var(--tit);color:var(--ink)}
+.c.pt b{color:var(--ocra2)}
+.c i{display:block;margin-top:.25rem;font:italic 13px/1.4 var(--sans);color:var(--grigio)}
+.c:hover b{border-top-color:var(--acc)}
+.c:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
+/* sotto, il testo dell'allegato, i file e l'accesso alla cartella riservata (lo mette costruisci.py) */
+.allegato{max-width:1680px;margin:0 auto;padding:9vh 4vw 7vh;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem 7vw;align-items:start}
+.allegato .kick{margin:0 0 1.2rem}
+.allegato p{max-width:40rem;margin:.6rem 0}
+.allegato .attacco{font-size:1.3rem;line-height:1.45;color:var(--ink2);max-width:36rem;margin:0 0 1rem}
+.allegato h2{font:600 1.35rem/1.2 var(--tit);margin:0 0 .6rem;color:var(--ink)}
+.allegato .accesso{border-top:1.5px solid var(--ink);padding-top:1.1rem}
+.allegato .elenco-file{border-top:1px solid var(--riga);margin:1rem 0}
+.allegato thead{display:none}.allegato table,.allegato tbody,.allegato tr{display:block}
+.allegato tr{padding:.6rem 0;border-bottom:1px solid #e2ddd1}
+.allegato td{display:inline;font:italic 13px/1.4 var(--sans);color:var(--grigio)}
+.allegato td:first-child{display:block;font:400 1.02rem/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.allegato td:nth-child(2):after{content:" · "}
+.allegato .bottoni{margin:1.5rem 0}
+.allegato .bottone{font:600 15px var(--tit);letter-spacing:.04em;color:var(--acc);text-decoration:none;border-bottom:1.5px solid var(--acc);padding-bottom:.15rem}
+.allegato .muto{color:var(--grigio)}
+footer{max-width:1680px;margin:0 auto;padding:1.6rem 4vw 3rem;font:italic 400 .8rem/1.55 var(--sans);color:var(--grigio);border-top:1px solid var(--riga)}
+footer p{max-width:46rem;margin:0}
+@media (max-width:1100px){.comuni{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){header.testa{position:static;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.9rem 4vw}header.testa a{display:inline-block;padding:.5rem 0}
+ header.testa nav{justify-content:flex-start;gap:0 1.2rem}header.testa nav .lett{gap:0;padding-left:0;border-left:0}header.testa nav .lett a{padding:.5rem .55rem}header.testa nav .lett a:first-child{padding-left:0}
+ .apertura{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:4vh}.testo{grid-column:1;padding:2.2rem 0 1.6rem}.grande{grid-column:1}.pila{max-height:none;width:min(100%,26rem)}
+ .allegato{grid-template-columns:minmax(0,1fr);padding-top:6vh}}
+@media (max-width:600px){.comuni{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1.2rem;padding-top:5vh}}
+@media (prefers-reduced-motion:reduce){.c,.pila .s,.c .m img{transition:none}}
+/* 1/12/2026, telefono: la testatina resta in alto su due righe sottili; le voci stanno su una riga che si sfoglia di lato */
+@media (max-width:900px){header.testa{position:sticky!important;top:0;gap:0!important;padding:.4rem 4vw .1rem!important}
+ header.testa nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;gap:0 1.3rem!important}header.testa nav::-webkit-scrollbar{display:none}
+ header.testa nav>a,header.testa nav .lett{flex:none}header.testa nav .lett{padding-left:1.1rem!important;border-left:1px solid #D3CDBF!important}}
+</style><style>.kick a{position:relative;z-index:3;display:inline-block;padding:.3rem 0}@media (max-width:600px){h1{line-height:1}}</style><style>@media (pointer:coarse){header.testa nav .lett a{min-width:30px;text-align:center}body>footer a{display:inline-block;padding:.45rem 0}}body>footer a{color:inherit;text-decoration:underline}</style></head><body>
+<header class="testa"><a href="../index.html">Allegati alla tesi</a><nav aria-label="Sito"><a href="../mappa/index.html">La mappa</a><a href="../index.html#comuni">I comuni</a><a href="../allegati.html">Allegati</a><span class="lett"><a href="../a/index.html" aria-current="page">A</a><a href="../b/index.html">B</a><a href="../c/index.html">C</a><a href="../d/index.html">D</a><a href="../e/index.html">E</a><a href="../f/index.html">F</a><a href="../g/index.html">G</a></span><a href="../citare.html">Come citare</a></nav></header>
+<section class="apertura">
+ <div class="testo">
+  <p class="kick"><a href="#allegato">Allegato A</a></p>
+  <h1>I Piani studiati</h1>
+  <p class="sub">I sedici Piani letti per intero nel capitolo 2.</p>
+ </div>
+ <div class="grande"><div class="pila" id="pila" aria-hidden="true"><img class="s" src="../img/mappa_AVELLINO.png" alt="" data-n="Avellino" data-t="Piano del Verde della Città di Avellino"><img class="s" src="../img/mappa_BOLZANO.png" alt="" data-n="Bolzano" data-t="Piano del Verde di Bolzano"><img class="s" src="../img/mappa_BRESCIA.png" alt="" data-n="Brescia" data-t="Piano del Verde e della Biodiversità del Comune di Brescia"><img class="s" src="../img/mappa_CREMONA.png" alt="" data-n="Cremona" data-t="Piano Comunale del Verde urbano ed extraurbano del Comune di Cremona (PCdV)"><img class="s" src="../img/mappa_FIRENZE.png" alt="" data-n="Firenze" data-t="Piano del Verde e degli Spazi Aperti «Iris, progettare la città verde»"><img class="s" src="../img/mappa_FORLI.png" alt="" data-n="Forlì" data-t="Piano del Verde del Comune di Forlì"><img class="s" src="../img/mappa_LIGNANO.png" alt="" data-n="Lignano Sabbiadoro" data-t="Piano del Verde del Comune di Lignano Sabbiadoro"><img class="s" src="../img/mappa_PADOVA.png" alt="" data-n="Padova" data-t="Piano del Verde del Comune di Padova"><img class="s" src="../img/mappa_REGGIO.png" alt="" data-n="Reggio Emilia" data-t="Il Piano del Verde del Comune di Reggio Emilia"><img class="s" src="../img/mappa_RIMINI.png" alt="" data-n="Rimini" data-t="Piano del Verde della Città di Rimini"><img class="s" src="../img/mappa_SANLAZZARO.png" alt="" data-n="San Lazzaro di Savena" data-t="Piano degli Spazi Verdi e del Ripristino della Continuità Ecologica"><img class="s" src="../img/mappa_TORINO.png" alt="" data-n="Torino" data-t="Piano Strategico dell’Infrastruttura Verde (PSIV)"><img class="s" src="../img/mappa_LAGOS.png" alt="" data-n="Lagos" data-t="Plano de Gestão da Estrutura Verde Urbana de Lagos (PGEVUL)"><img class="s" src="../img/mappa_LISBONA.png" alt="" data-n="Lisbona" data-t="Plano Verde de Lisboa"><img class="s" src="../img/mappa_PORTO.png" alt="" data-n="Porto" data-t="Plano de Arborização da Cidade do Porto"><img class="s" src="../img/mappa_VFX.png" alt="" data-n="Vila Franca de Xira" data-t="Plano Municipal de Arborização Urbana de Vila Franca de Xira (PMARU-VFX)"></div><p class="dida" id="dida" aria-live="polite"></p></div>
+</section>
+<section class="comuni" id="comuni" aria-label="I sedici comuni"><a class="c" href="../comuni/avellino.html"><span class="m"><img src="../img/mappa_AVELLINO.png" alt="" loading="lazy"></span><b>Avellino</b><i>Piano del Verde della Città di Avellino</i></a><a class="c" href="../comuni/bolzano.html"><span class="m"><img src="../img/mappa_BOLZANO.png" alt="" loading="lazy"></span><b>Bolzano</b><i>Piano del Verde di Bolzano</i></a><a class="c" href="../comuni/brescia.html"><span class="m"><img src="../img/mappa_BRESCIA.png" alt="" loading="lazy"></span><b>Brescia</b><i>Piano del Verde e della Biodiversità del Comune di Brescia</i></a><a class="c" href="../comuni/cremona.html"><span class="m"><img src="../img/mappa_CREMONA.png" alt="" loading="lazy"></span><b>Cremona</b><i>Piano Comunale del Verde urbano ed extraurbano del Comune di Cremona (PCdV)</i></a><a class="c" href="../comuni/firenze.html"><span class="m"><img src="../img/mappa_FIRENZE.png" alt="" loading="lazy"></span><b>Firenze</b><i>Piano del Verde e degli Spazi Aperti «Iris, progettare la città verde»</i></a><a class="c" href="../comuni/forli.html"><span class="m"><img src="../img/mappa_FORLI.png" alt="" loading="lazy"></span><b>Forlì</b><i>Piano del Verde del Comune di Forlì</i></a><a class="c" href="../comuni/lignano-sabbiadoro.html"><span class="m"><img src="../img/mappa_LIGNANO.png" alt="" loading="lazy"></span><b>Lignano Sabbiadoro</b><i>Piano del Verde del Comune di Lignano Sabbiadoro</i></a><a class="c" href="../comuni/padova.html"><span class="m"><img src="../img/mappa_PADOVA.png" alt="" loading="lazy"></span><b>Padova</b><i>Piano del Verde del Comune di Padova</i></a><a class="c" href="../comuni/reggio-emilia.html"><span class="m"><img src="../img/mappa_REGGIO.png" alt="" loading="lazy"></span><b>Reggio Emilia</b><i>Il Piano del Verde del Comune di Reggio Emilia</i></a><a class="c" href="../comuni/rimini.html"><span class="m"><img src="../img/mappa_RIMINI.png" alt="" loading="lazy"></span><b>Rimini</b><i>Piano del Verde della Città di Rimini</i></a><a class="c" href="../comuni/san-lazzaro-di-savena.html"><span class="m"><img src="../img/mappa_SANLAZZARO.png" alt="" loading="lazy"></span><b>San Lazzaro di Savena</b><i>Piano degli Spazi Verdi e del Ripristino della Continuità Ecologica</i></a><a class="c" href="../comuni/torino.html"><span class="m"><img src="../img/mappa_TORINO.png" alt="" loading="lazy"></span><b>Torino</b><i>Piano Strategico dell’Infrastruttura Verde (PSIV)</i></a><a class="c pt" href="../comuni/lagos.html"><span class="m"><img src="../img/mappa_LAGOS.png" alt="" loading="lazy"></span><b>Lagos</b><i>Plano de Gestão da Estrutura Verde Urbana de Lagos (PGEVUL)</i></a><a class="c pt" href="../comuni/lisbona.html"><span class="m"><img src="../img/mappa_LISBONA.png" alt="" loading="lazy"></span><b>Lisbona</b><i>Plano Verde de Lisboa</i></a><a class="c pt" href="../comuni/porto.html"><span class="m"><img src="../img/mappa_PORTO.png" alt="" loading="lazy"></span><b>Porto</b><i>Plano de Arborização da Cidade do Porto</i></a><a class="c pt" href="../comuni/vila-franca-de-xira.html"><span class="m"><img src="../img/mappa_VFX.png" alt="" loading="lazy"></span><b>Vila Franca de Xira</b><i>Plano Municipal de Arborização Urbana de Vila Franca de Xira (PMARU-VFX)</i></a></section>
+<section class="allegato" id="allegato"><div><p class="kick">Allegato A, capitolo 2</p><p class="attacco">I sedici Piani letti per intero nel capitolo 2: le schede comparative (A1, stampate anche a fine volume) e la matrice degli oggetti misurati, le formulazioni degli indicatori (A2) e la lettura di ogni Piano quadro per quadro (A3).</p><div class="nota-all"><p>L’allegato non è pubblicato qui: sta nella cartella riservata, aperta alla commissione e ai revisori della tesi.</p></div></div><aside class="accesso"><h2 id="file">File dell’allegato</h2><div class="elenco-file"><table><thead><tr><th>Nome</th><th>Tipo</th><th>Dimensione</th></tr></thead><tbody><tr><td>Allegato_A1_Schede_dei_sedici_Piani.pdf</td><td>PDF</td><td class="num">19,4 MB</td></tr><tr><td>Allegato_A1_matrice_oggetti_misurati.pdf</td><td>PDF</td><td class="num">385,4 kB</td></tr><tr><td>Allegato_A2_inventario_indicatori.csv</td><td>CSV</td><td class="num">178,1 kB</td></tr><tr><td>Allegato_A2_inventario_indicatori.pdf</td><td>PDF</td><td class="num">742,8 kB</td></tr><tr><td>Allegato_A3_Lettura_dei_sedici_Piani_quadro_per_quadro.pdf</td><td>PDF</td><td class="num">1,9 MB</td></tr></tbody></table></div><div class="bottoni"><a class="bottone" href="https://drive.google.com/drive/folders/1i3mjsyyIuwWMAs7QDiRDu26ZJ0jw8CuT">Apri la cartella (accesso riservato)</a></div><p class="muto">La cartella è ad accesso riservato: chi non ce l’ha ancora, aprendo il collegamento, può farne richiesta dalla pagina del Drive; la concede l’autore.</p></aside></section>
+<footer><p>Anteprima. Le mappe sono quelle delle schede comparative: l’area del Piano e i suoi edifici; un clic apre la pagina del comune. Le schede, gli indicatori e le letture dei Piani stanno nella cartella riservata dell’allegato.</p><p style="margin-top:.9rem">Eugenio Ferretti, <i>Dai Piani del Verde ai Piani delle Nature Urbane. Strumenti per la gestione ecologica dei paesaggi urbani nell&#x27;esperienza italiana e portoghese</i>. Tesi di dottorato, Dottorato in Urban Future Studies, ciclo XXXIX, Università degli Studi di Firenze. Tutor: Anna Lambertini.</p><p>Allegati, versione 1.0, novembre 2026. Testi, tabelle e figure dell'autore: licenza CC BY 4.0, salvo dove indicato. <a href="../citare.html">Come citare, licenze e versioni</a>.</p></footer>
+<script>
+const riduci=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* la sagoma grande cambia ogni pochi secondi, finché si vede */
+const S=[...document.querySelectorAll('#pila .s')],D=document.getElementById('dida');let cur=-1,tm=0,vis=false;
+function mostra(i){S.forEach((s,j)=>s.classList.toggle('on',j===i));cur=i;D.innerHTML='<b>'+S[i].dataset.n+'</b>'+S[i].dataset.t;}
+function gira(){clearTimeout(tm);if(!vis||riduci)return;tm=setTimeout(()=>{mostra((cur+1)%S.length);gira()},3400)}
+mostra(0);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;gira()},{threshold:.2}).observe(document.getElementById('pila'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else gira()});
+/* le tessere compaiono quando entrano nello schermo */
+const oss=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){oss.unobserve(e.target);const i=[...e.target.parentNode.children].indexOf(e.target);setTimeout(()=>e.target.classList.add('via'),(i%4)*110)}}),{threshold:.12});
+document.querySelectorAll('.c').forEach(c=>{if(riduci)c.classList.add('via');else oss.observe(c)});
+</script>
+</body></html>
