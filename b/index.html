@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Il protocollo di intervista · Allegati alla tesi di Eugenio Ferretti</title>
+<style>
+@font-face{font-family:"EB Garamond";src:url(../font/ebgaramond.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:Oswald;src:url(../font/oswald-regular.woff) format("woff");font-weight:300 500;font-display:swap}
+@font-face{font-family:Oswald;src:url(../font/oswald-semibold.woff) format("woff");font-weight:600 700;font-display:swap}
+@font-face{font-family:Lato;src:url(../font/lato-italic.woff) format("woff");font-style:italic;font-display:swap}
+:root{--fondo:#F3F1EA;--ink:#232323;--ink2:#3D3C37;--grigio:#5F5E57;--riga:#D3CDBF;--acc:#0A4A43;--acc2:#58807A;
+ --serif:"EB Garamond",Garamond,Georgia,serif;--tit:Oswald,"Arial Narrow",sans-serif;--sans:Lato,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--fondo);color:var(--ink);font:400 1.08rem/1.45 var(--serif);-webkit-font-smoothing:antialiased}
+header.testa{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4vw;font:400 12px var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+header.testa a{color:inherit;text-decoration:none} header.testa nav{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:flex-end}
+header.testa nav .lett{display:flex;gap:.7rem;padding-left:1.4rem;border-left:1px solid var(--riga)}
+header.testa a[aria-current]{border-bottom:1px solid var(--acc)}
+/* apertura: titolo e, sotto, l'intervista a tutta larghezza come una linea del tempo */
+.apertura{max-width:1680px;margin:0 auto;padding:8vh 4vw 6vh;min-height:calc(100vh - 3.4rem);min-height:calc(100svh - 3.4rem);display:flex;flex-direction:column;justify-content:center;gap:9vh}
+.testo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6rem;align-items:end}
+.testo>div{grid-column:1/9}.testo .sub{grid-column:9/13}
+.kick{margin:0 0 1.1rem;font:400 .85rem var(--tit);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.kick a{color:inherit;text-decoration:none;border-bottom:1px solid var(--riga)}
+h1{margin:0;font:600 clamp(2.6rem,6.4vw,7rem)/.9 var(--tit);letter-spacing:-.012em;color:var(--acc)}
+.sub{margin:0 0 .6rem;font:400 clamp(1.1rem,1.5vw,1.4rem)/1.4 var(--serif);color:var(--ink2)}
+/* la linea: ogni blocco è largo quanto dura; le domande sono tacche nella banda */
+.linea{display:flex;gap:6px;align-items:flex-start}
+.bl{flex:var(--m) 1 0;min-width:0}
+.banda{height:3.6rem;background:var(--acc);position:relative;transform-origin:left center;transform:scaleX(0);transition:transform calc(var(--m) * 45ms) linear calc(var(--t0) * 45ms)}
+.bl.chiaro .banda{background:var(--acc2)}
+.linea.via .banda{transform:none}
+.tacche{position:absolute;inset:0;display:flex;justify-content:space-evenly;align-items:stretch}
+.d{flex:0 0 2px;background:rgba(243,241,234,.9);position:relative;opacity:0;transition:opacity .4s ease calc((var(--t0) + var(--m)) * 45ms)}
+.linea.via .d{opacity:1}
+.d:not(.muta){font:600 12px/1 var(--tit);letter-spacing:.04em;color:var(--acc);text-indent:-.5em;white-space:nowrap}
+.d:not(.muta)::first-line{color:var(--acc)}
+.d{display:flex;align-items:flex-start}
+.d:not(.muta){padding-top:0}
+.d:not(.muta){transform:translateY(0)}
+.d:not(.muta){top:0}
+.d:not(.muta){line-height:1}
+.d:not(.muta){text-shadow:none}
+.d:not(.muta){overflow:visible}
+.d:not(.muta){height:auto;align-self:stretch}
+.d:not(.muta){margin-top:-1.35rem;padding-bottom:1.35rem;background:linear-gradient(to bottom,transparent 1.35rem,rgba(243,241,234,.9) 1.35rem)}
+.et{margin:1.1rem 0 0;display:flex;justify-content:space-between;gap:.6rem;font:400 12px var(--tit);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border-top:1px solid var(--riga);padding-top:.55rem}
+.et span{color:var(--grigio);letter-spacing:.06em;white-space:nowrap}
+.it{margin:.35rem 0 0;font:600 1.12rem/1.2 var(--tit);color:var(--ink);hyphens:manual}
+.pt{margin:.25rem 0 0;font:italic 13px/1.35 var(--sans);color:var(--grigio)}
+.bl p{opacity:0;transform:translateY(8px);transition:opacity .6s ease calc(var(--t0) * 45ms + .2s),transform .6s ease calc(var(--t0) * 45ms + .2s)}
+.linea.via .bl p{opacity:1;transform:none}
+/* sotto, il testo dell'allegato, i file e l'accesso alla cartella riservata (lo mette costruisci.py) */
+.allegato{max-width:1680px;margin:0 auto;padding:9vh 4vw 7vh;border-top:1px solid var(--riga);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem 7vw;align-items:start}
+.allegato .kick{margin:0 0 1.2rem}
+.allegato p{max-width:40rem;margin:.6rem 0}
+.allegato .attacco{font-size:1.3rem;line-height:1.45;color:var(--ink2);max-width:36rem;margin:0 0 1rem}
+.allegato h2{font:600 1.35rem/1.2 var(--tit);margin:0 0 .6rem;color:var(--ink)}
+.allegato .accesso{border-top:1.5px solid var(--ink);padding-top:1.1rem}
+.allegato .elenco-file{border-top:1px solid var(--riga);margin:1rem 0}
+.allegato thead{display:none}.allegato table,.allegato tbody,.allegato tr{display:block}
+.allegato tr{padding:.6rem 0;border-bottom:1px solid #e2ddd1}
+.allegato td{display:inline;font:italic 13px/1.4 var(--sans);color:var(--grigio)}
+.allegato td:first-child{display:block;font:400 1.02rem/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.allegato td:nth-child(2):after{content:" · "}
+.allegato .bottoni{margin:1.5rem 0}
+.allegato .bottone{font:600 15px var(--tit);letter-spacing:.04em;color:var(--acc);text-decoration:none;border-bottom:1.5px solid var(--acc);padding-bottom:.15rem}
+.allegato .muto{color:var(--grigio)}
+footer{max-width:1680px;margin:0 auto;padding:1.6rem 4vw 3rem;font:italic 400 .8rem/1.55 var(--sans);color:var(--grigio);border-top:1px solid var(--riga)}
+footer p{max-width:46rem;margin:0}
+/* schermi stretti: la linea si mette in verticale, ogni blocco alto quanto dura */
+@media (max-width:900px){header.testa{position:static;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.9rem 4vw}header.testa a{display:inline-block;padding:.5rem 0}
+ header.testa nav{justify-content:flex-start;gap:0 1.2rem}header.testa nav .lett{gap:0;padding-left:0;border-left:0}header.testa nav .lett a{padding:.5rem .55rem}header.testa nav .lett a:first-child{padding-left:0}
+ .apertura{min-height:0;padding-top:2.2rem;gap:2.6rem;justify-content:flex-start}.testo{grid-template-columns:minmax(0,1fr)}.testo>div,.testo .sub{grid-column:1}.testo .sub{margin-top:1.6rem}
+ .linea{flex-direction:column;gap:5px}
+ .bl{flex:none;display:grid;grid-template-columns:3.2rem minmax(0,1fr);column-gap:1rem;min-height:calc(var(--m) * 11px)}
+ .banda{grid-row:1/span 3;height:auto;transform-origin:center top;transform:scaleY(0)}
+ .tacche{flex-direction:column}
+ .d{flex:0 0 2px}.d:not(.muta){flex:0 0 auto;margin:0;padding:0 .4rem 1px 0;background:none;border-bottom:2px solid rgba(243,241,234,.9);text-indent:0;height:auto;align-self:auto;color:#F3F1EA;justify-content:flex-end;align-items:flex-end;font-size:12px;line-height:1.3}
+ .et{margin-top:0;border-top:0;padding-top:.15rem}
+ .allegato{grid-template-columns:minmax(0,1fr);padding-top:6vh}}
+@media (prefers-reduced-motion:reduce){.banda,.d,.bl p{transition:none}}
+/* 1/12/2026, telefono: la testatina resta in alto su due righe sottili; le voci stanno su una riga che si sfoglia di lato */
+@media (max-width:900px){header.testa{position:sticky!important;top:0;gap:0!important;padding:.4rem 4vw .1rem!important}
+ header.testa nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;scrollbar-width:none;gap:0 1.3rem!important}header.testa nav::-webkit-scrollbar{display:none}
+ header.testa nav>a,header.testa nav .lett{flex:none}header.testa nav .lett{padding-left:1.1rem!important;border-left:1px solid #D3CDBF!important}}
+</style><style>.kick a{position:relative;z-index:3;display:inline-block;padding:.3rem 0}@media (max-width:600px){h1{line-height:1}}</style><style>@media (pointer:coarse){header.testa nav .lett a{min-width:30px;text-align:center}body>footer a{display:inline-block;padding:.45rem 0}}body>footer a{color:inherit;text-decoration:underline}</style></head><body>
+<header class="testa"><a href="../index.html">Allegati alla tesi</a><nav aria-label="Sito"><a href="../mappa/index.html">La mappa</a><a href="../index.html#comuni">I comuni</a><a href="../allegati.html">Allegati</a><span class="lett"><a href="../a/index.html">A</a><a href="../b/index.html" aria-current="page">B</a><a href="../c/index.html">C</a><a href="../d/index.html">D</a><a href="../e/index.html">E</a><a href="../f/index.html">F</a><a href="../g/index.html">G</a></span><a href="../citare.html">Come citare</a></nav></header>
+<section class="apertura">
+ <div class="testo">
+  <div><p class="kick"><a href="#allegato">Allegato B</a></p>
+  <h1>Il protocollo di intervista</h1></div>
+  <p class="sub">Sessantacinque minuti, quattro blocchi, tredici domande.</p>
+ </div>
+ <div class="linea" id="linea" role="img" aria-label="La sequenza dell’intervista"><div class="bl" style="--m:5;--t0:0"><div class="banda"><div class="tacche"></div></div><p class="et"><span>5 min</span></p><p class="it">Introduzione e Consenso</p><p class="pt" lang="pt">Introdução e Consentimento</p></div><div class="bl chiaro" style="--m:8;--t0:5"><div class="banda"><div class="tacche"><span class="d">D1</span><span class="d">D2</span></div></div><p class="et">Blocco 1<span>8 min</span></p><p class="it">Inquadramento e Ruolo</p><p class="pt" lang="pt">Enquadramento e Função</p></div><div class="bl" style="--m:15;--t0:13"><div class="banda"><div class="tacche"><span class="d">D3</span><span class="d">D4</span><span class="d">D5</span><span class="d">D6</span></div></div><p class="et">Blocco 2<span>15 min</span></p><p class="it">Sfide Operative e Governance</p><p class="pt" lang="pt">Desafios Operacionais</p></div><div class="bl chiaro" style="--m:15;--t0:28"><div class="banda"><div class="tacche"><span class="d">D7</span><span class="d">D8</span><span class="d">D9</span></div></div><p class="et">Blocco 3<span>15 min</span></p><p class="it">Dalla Quantità alla Natura Urbana</p><p class="pt" lang="pt">Da Quantidade à Natureza Urbana</p></div><div class="bl" style="--m:12;--t0:43"><div class="banda"><div class="tacche"><span class="d">D10</span><span class="d">D11</span><span class="d">D12</span></div></div><p class="et">Blocco 4<span>12 min</span></p><p class="it">Partecipazione, Gestione e Verifica</p><p class="pt" lang="pt">Participação, Gestão e Verificação</p></div><div class="bl chiaro" style="--m:10;--t0:55"><div class="banda"><div class="tacche"><span class="d muta"></span><span class="d">D13</span><span class="d muta"></span></div></div><p class="et"><span>10 min</span></p><p class="it">Chiusura e Probing</p><p class="pt" lang="pt">Encerramento e Sondagem Específica</p></div></div>
+</section>
+<section class="allegato" id="allegato"><div><p class="kick">Allegato B, capitolo 3</p><p class="attacco">Il protocollo usato per le interviste del capitolo 3, nella versione 5.0, con le domande D1-D13 in italiano e in portoghese. In fondo, i criteri di registrazione, trascrizione e citazione richiamati dalle note.</p><div class="nota-all"><p>L’allegato non è pubblicato qui: sta nella cartella riservata, aperta alla commissione e ai revisori della tesi.</p></div></div><aside class="accesso"><h2 id="file">File dell’allegato</h2><div class="elenco-file"><table><thead><tr><th>Nome</th><th>Tipo</th><th>Dimensione</th></tr></thead><tbody><tr><td>Allegato_B_Il_protocollo_di_intervista.pdf</td><td>PDF</td><td class="num">362,5 kB</td></tr></tbody></table></div><div class="bottoni"><a class="bottone" href="https://drive.google.com/drive/folders/18B_EG7ikiSCMIQHmalfESVKC1WjSFyPP">Apri la cartella (accesso riservato)</a></div><p class="muto">La cartella è ad accesso riservato: chi non ce l’ha ancora, aprendo il collegamento, può farne richiesta dalla pagina del Drive; la concede l’autore.</p></aside></section>
+<footer><p>Anteprima. La linea è l’intervista nel suo ordine: ogni blocco è largo quanto dura, le tacche sono le domande. Il testo delle domande sta nella cartella riservata dell’allegato.</p><p style="margin-top:.9rem">Eugenio Ferretti, <i>Dai Piani del Verde ai Piani delle Nature Urbane. Strumenti per la gestione ecologica dei paesaggi urbani nell&#x27;esperienza italiana e portoghese</i>. Tesi di dottorato, Dottorato in Urban Future Studies, ciclo XXXIX, Università degli Studi di Firenze. Tutor: Anna Lambertini.</p><p>Allegati, versione 1.0, novembre 2026. Testi, tabelle e figure dell'autore: licenza CC BY 4.0, salvo dove indicato. <a href="../citare.html">Come citare, licenze e versioni</a>.</p></footer>
+<script>
+const L=document.getElementById('linea');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)L.classList.add('via');
+else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){L.classList.add('via');o.disconnect()}},{threshold:.2}).observe(L);
+</script>
+</body></html>
